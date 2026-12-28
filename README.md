@@ -11,6 +11,10 @@ Please use Python 3.11 to avoid potential compatibility issues.
 
 # 🧬 GEN-02 — Medical Research Literature Assistant (MedRead)
 
+## Live Demo
+
+Try MedRead here: https://gen-02-medical-research-literature-13iy.onrender.com/
+
 A Retrieval-Augmented Generation (RAG) application built with **Streamlit**, **LangChain**, **FAISS**, **HuggingFace embeddings**, and **Groq** to summarize, compare, and cite findings from open-access PubMed Central (PMC) research papers and local documents.
 
 > **Medical Disclaimer:** Educational research literature assistant only. Not a doctor or a substitute for clinical diagnosis, treatment, or emergency care. Heuristic guardrails are not medically validated, and real patient data should not be uploaded without proper authorization and privacy/security controls.
