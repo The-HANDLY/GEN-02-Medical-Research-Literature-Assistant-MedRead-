@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=False)
 
 # ── Groq LLM ──────────────────────────────────
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")

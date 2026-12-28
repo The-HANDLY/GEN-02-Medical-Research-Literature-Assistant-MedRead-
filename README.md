@@ -1,3 +1,14 @@
+## Python Compatibility
+
+MedRead is developed using Python 3.11.
+
+Recommended Python version: 3.11.x
+
+⚠️ Python 3.15 has not been tested with this project's
+complete dependency stack and is currently not recommended.
+
+Please use Python 3.11 to avoid potential compatibility issues.
+
 # 🧬 GEN-02 — Medical Research Literature Assistant (MedRead)
 
 A Retrieval-Augmented Generation (RAG) application built with **Streamlit**, **LangChain**, **FAISS**, **HuggingFace embeddings**, and **Groq** to summarize, compare, and cite findings from open-access PubMed Central (PMC) research papers and local documents.

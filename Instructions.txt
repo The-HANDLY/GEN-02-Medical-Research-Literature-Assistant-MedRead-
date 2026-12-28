@@ -1,95 +1,173 @@
-# 🧬 GEN-02 Medical Research Literature Assistant — Setup & Run Guide
+# GEN-02 — Medical Research Literature Assistant
 
-> **Medical Disclaimer:** Educational research literature assistant only. Not a doctor or a substitute for clinical diagnosis, treatment, or emergency care.
+# Setup & Run Guide (For Users Downloading This Repository)
 
----
 
-## 1. Prerequisites
-- **Python 3.11+** (use whichever isolated environment fits your workflow—e.g., `venv`, Conda, `uv`, or `pyenv`)
-- **Git** and **VS Code** (or your preferred editor)
-- A **Groq API key** (stored locally or in your hosting secrets manager; never commit keys to GitHub)
-- Optional: **NCBI E-utilities API key** if configured in your ingestion workflow
 
----
+> Medical Disclaimer: Educational research literature assistant only.
 
-## 2. Expected Project Files in `MedRead/`
-Verify these files are present side-by-side before running:
-- `app.py`
-- `chunking.py`
-- `config.py`
-- `evaluator.py`
-- `guardrails.py`
-- `pmc_ingest.py`
-- `rag_pipeline.py`
-- `vectorstore.py`
-- `requirements.txt`
-- `.env.example`
-- `.gitignore`
+> Not a doctor or a substitute for clinical diagnosis, treatment, or emergency care.
 
----
 
-## 3. Environment Setup
-1. Clone the repository and enter the project directory:
-   ```bash
-   git clone <your-repo-url>
-   cd MedRead
-   ```
-2. Create and activate an isolated Python environment (choose the tool you prefer):
-   - Standard `venv`:
-     ```bash
-     python -m venv .venv
-     # Windows (PowerShell)
-     .venv\Scripts\Activate.ps1
-     # macOS / Linux
-     source .venv/bin/activate
-     ```
-   - Conda (optional):
-     ```bash
-     conda create -n ml python=3.11 -y
-     conda activate ml
-     ```
-3. Select that interpreter in VS Code (if applicable) and install dependencies:
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-   *(Troubleshooting note: On Windows with newer Python builds, source-built wheels such as `hnswlib` can fail without C++ build tools—prefer a Python 3.11 environment or prebuilt wheels.)*
 
----
+------------------------------------------------------------------------
 
-## 4. Configure Environment Variables (Local Only)
-Copy `.env.example` to `.env` and populate your rotated Groq key:
-```env
-GROQ_API_KEY=gsk_your_rotated_key_here
-GROQ_MODEL=openai/gpt-oss-120b
-EVAL_GROQ_MODEL=openai/gpt-oss-120b
-EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
-```
-*****# PowerShell: print your active environment's Python path, then run Streamlit with it
-$PY = (Get-Command python).Source
-& $PY -m streamlit run app.py      *******
----
+1. PREREQUISITES
 
-## 5. Architecture & Runtime Notes
-- **Embeddings:** `sentence-transformers/all-MiniLM-L6-v2` downloads on first indexing; ensure model weights are reachable in hosted environments.
-- **Persistence:** FAISS indices and the parent-chunk map currently live in memory—restarting or rebuilding the process clears indexed documents.
-- **Chunk metadata contract:** Parent chunks require `metadata["chunk_id"]`; child chunks require `metadata["parent_id"]` matching their parent; include `metadata["source"]` on both for source labels.
+------------------------------------------------------------------------
 
----
+- Python 3.11 or newer installed
 
-## 6. Smoke Test & Launch
-1. Verify PMC ingestion:
-   ```bash
-   python -c "from pmc_ingest import fetch_pmc_article; text, meta = fetch_pmc_article('PMC3206458'); print(meta['pmcid'], len(text))"
-   ```
-2. Start the Streamlit application:
-   ```bash
-   python -m streamlit run app.py
-   ```
+- Git (optional, if cloning instead of downloading ZIP)
 
----
+- A free Groq API key (create one at https://console.groq.com/)
 
-## 7. Pre-Push & Deployment Checklist
-- Confirm `.gitignore` excludes `.env`, `.streamlit/secrets.toml`, virtual environment folders, `__pycache__/`, local index/cache directories, and `install_log.txt`.
-- Run `git status` and `git ls-files .env install_log.txt` before pushing.
-- For hosted deployments, configure `GROQ_API_KEY` (and any model overrides) in the platform's secrets settings rather than tracked files.
-- Do not ingest real patient data without proper authorization and privacy controls; heuristic guardrails are not medically validated.
+
+
+------------------------------------------------------------------------
+
+2. DOWNLOAD & OPEN THE PROJECT
+
+------------------------------------------------------------------------
+
+Option A — Git Clone:
+
+    git clone <repo-url>
+
+    cd <repo-folder>
+
+
+
+Option B — ZIP Download:
+
+    1. Download the repository as a ZIP and extract it.
+
+    2. Open a terminal inside the extracted project folder.
+
+
+
+------------------------------------------------------------------------
+
+3. CREATE & ACTIVATE A VIRTUAL ENVIRONMENT
+
+------------------------------------------------------------------------
+
+Windows (PowerShell):
+
+    python -m venv .venv
+
+    .venv\Scripts\Activate.ps1
+
+
+
+Windows (Command Prompt):
+
+    python -m venv .venv
+
+    .venv\Scripts\activate.bat
+
+
+
+macOS / Linux:
+
+    python3 -m venv .venv
+
+    source .venv/bin/activate
+
+
+
+(If PowerShell blocks Activate.ps1, run:
+
+ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned)
+
+
+
+------------------------------------------------------------------------
+
+4. INSTALL DEPENDENCIES
+
+------------------------------------------------------------------------
+
+    python -m pip install --upgrade pip
+
+    python -m pip install -r requirements.txt
+
+
+
+------------------------------------------------------------------------
+
+5. SET UP YOUR API KEY (.env)
+
+------------------------------------------------------------------------
+
+1. Copy `.env.example` and rename the copy to `.env`
+
+   (or create a new file named `.env` in the same folder as `app.py`).
+
+2. Add your Groq API key with NO spaces around `=`:
+
+
+
+    GROQ_API_KEY=gsk_your_actual_api_key_here
+
+    GROQ_MODEL=openai/gpt-oss-120b
+
+    EVAL_GROQ_MODEL=openai/gpt-oss-120b
+
+
+
+------------------------------------------------------------------------
+
+6. RUN THE APP
+
+------------------------------------------------------------------------
+
+    python -m streamlit run app.py
+
+
+
+The app will open automatically in your browser at:
+
+    http://localhost:8501
+
+
+
+------------------------------------------------------------------------
+
+7. HOW TO USE
+
+------------------------------------------------------------------------
+
+1. In the sidebar, enter one or more PubMed Central IDs
+
+   (e.g., PMC3206458, PMC6267067) and click "Load PMC Articles".
+
+   Alternatively, upload local .txt, .md, .pdf, or .docx files.
+
+2. Ask questions or compare findings across indexed papers in the chat.
+
+3. Click "Sources" below any answer to view exact passages and PMC links.
+
+4. Optional: toggle "Enable RAG Evaluation" in the sidebar to score
+
+   responses on Faithfulness, Relevance, Precision, and Recall.
+
+
+
+------------------------------------------------------------------------
+
+8. NOTES
+
+------------------------------------------------------------------------
+
+- Indexed documents are stored in memory for the current session;
+
+  restarting the app clears indexed sources.
+
+- Never share or commit your `.env` file.
+
+- If Windows Smart App Control blocks native DLLs from `faiss-cpu`,
+
+  run the project in WSL2 / Linux or use the pure-Python `vectorstore.py`
+
+  alternative.

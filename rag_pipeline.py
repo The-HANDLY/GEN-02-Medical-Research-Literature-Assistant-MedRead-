@@ -18,7 +18,7 @@ from evaluator import EvaluationResult, evaluate_rag_response
 from guardrails import GuardrailResult, check_input, check_output
 from vectorstore import HierarchicalVectorStore
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=False)
 
 _SYSTEM_PROMPT = """You are an educational biomedical literature assistant.
 Your job is to summarise and compare research findings using ONLY the numbered context below.
@@ -62,10 +62,13 @@ class RAGPipeline:
         self._run_evaluation = run_evaluation
         self._expand_to_parent = expand_to_parent
 
-        load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=True)
+        load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=False)
         api_key = os.getenv("GROQ_API_KEY", "").strip()
+
         if not api_key:
-            raise ValueError("GROQ_API_KEY missing. Add it to your .env file.")
+            raise ValueError(
+                "GROQ_API_KEY missing. Configure it in your environment variables."
+            )
 
         model_name = os.getenv("GROQ_MODEL", LLM_MODEL).strip() or LLM_MODEL
         self._llm = ChatGroq(model=model_name, temperature=0.0, api_key=api_key)

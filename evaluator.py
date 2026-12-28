@@ -17,7 +17,7 @@ from langchain_groq import ChatGroq
 
 from config import EVAL_LLM_MODEL
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=False)
 
 
 def _interpret(score: Optional[float]) -> str:
@@ -82,10 +82,10 @@ def _judge(llm: ChatGroq, label: str, rubric: str, question: str, answer: str, c
 
 
 def evaluate_rag_response(question: str, answer: str, context_docs: List[Document]) -> EvaluationResult:
-    load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=True)
+    load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=False)
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
-        raise ValueError("GROQ_API_KEY is missing. Set it in .env.")
+        raise ValueError("GROQ_API_KEY is missing. Configure it in your environment variables.")
     if not context_docs:
         return EvaluationResult(details={"overall_score": "No retrieved context."})
 
